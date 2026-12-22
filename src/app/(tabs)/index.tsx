@@ -2,7 +2,7 @@ import type { ImageSource } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import * as MediaLibrary from 'expo-media-library';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Alert, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { captureRef } from 'react-native-view-shot';
 
@@ -46,7 +46,25 @@ export default function Index() {
   };
 
   const onReset = () => {
-    setShowAppOptions(false);
+    Alert.alert(
+      'Reset sticker editor?',
+      'This will clear the selected photo and sticker.',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Reset',
+          style: 'destructive',
+          onPress: () => {
+            setSelectedImage(undefined);
+            setPickedEmoji(undefined);
+            setShowAppOptions(false);
+          },
+        },
+      ],
+    );
   };
 
   const onAddSticker = () => {
